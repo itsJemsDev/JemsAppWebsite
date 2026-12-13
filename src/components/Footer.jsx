@@ -8,7 +8,11 @@ const FOOTER_COLUMNS = [
       { label: "Features", href: "#features" },
       { label: "How it works", href: "#how-it-works" },
       { label: "Showcase", href: "#showcase" },
-      { label: "Download Jems.apk", href: "/Jems.apk", download: true },
+      {
+        label: "Download Jems.apk",
+        href: "https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.0.0",
+        external: true,
+      },
     ],
   },
   {
