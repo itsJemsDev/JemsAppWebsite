@@ -55,10 +55,10 @@ export function FaqSection() {
               <p className="mt-4 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
                 Still curious about how Jems works on Android or handles privacy? Reach out anytime at{" "}
                 <a
-                  href="mailto:hello@jemsapp.com"
+                  href="mailto:jmlasterminguito@gmail.com"
                   className="font-medium text-emerald-600 underline-offset-4 hover:underline dark:text-emerald-400"
                 >
-                  hello@jemsapp.com
+                  jmlasterminguito@gmail.com
                 </a>
                 .
               </p>
