@@ -3,6 +3,9 @@ import path from "path";
 
 export const dynamic = "force-dynamic";
 
+const DEFAULT_RELEASE_URL =
+  "https://github.com/itsJemsDev/JemsAppWebsite/releases/latest/download/Jems.apk";
+
 function findApkPath() {
   const candidates = [
     path.join(process.cwd(), "Jems.apk"),
@@ -12,12 +15,14 @@ function findApkPath() {
 }
 
 /**
- * Streams Jems.apk directly with Android APK MIME type and attachment headers.
+ * Streams local Jems.apk on self-hosted/local runs, or redirects to
+ * APK_DOWNLOAD_URL / GitHub Releases on Vercel (since GitHub ignores >100 MB APKs).
  */
 export async function GET() {
   const apkPath = findApkPath();
   if (!apkPath) {
-    return new Response("Jems.apk not found", { status: 404 });
+    const remoteUrl = process.env.APK_DOWNLOAD_URL || DEFAULT_RELEASE_URL;
+    return Response.redirect(remoteUrl, 302);
   }
 
   const stat = fs.statSync(apkPath);
@@ -47,7 +52,8 @@ export async function GET() {
 export async function HEAD() {
   const apkPath = findApkPath();
   if (!apkPath) {
-    return new Response(null, { status: 404 });
+    const remoteUrl = process.env.APK_DOWNLOAD_URL || DEFAULT_RELEASE_URL;
+    return Response.redirect(remoteUrl, 302);
   }
   const stat = fs.statSync(apkPath);
   return new Response(null, {
