@@ -77,10 +77,11 @@ async function buildBrandedQrDataUrl(targetUrl) {
 
 /**
  * Modal triggered by the Share button inside the navigation menu.
- * Displays the branded Jems.jpg QR code and lets users download it as PNG.
+ * Displays the branded Jems.jpg QR code pointing to the main website page
+ * and lets users download it as PNG.
  */
 export function ShareQrModal({ open, onClose }) {
-  const [apkUrl, setApkUrl] = useState("/Jems.apk");
+  const [pageUrl, setPageUrl] = useState("/");
   const [qrDataUrl, setQrDataUrl] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -89,9 +90,9 @@ export function ShareQrModal({ open, onClose }) {
     let active = true;
 
     async function loadQr() {
-      let targetUrl = `${window.location.origin}/Jems.apk`;
+      let targetUrl = `${window.location.origin}/`;
       try {
-        const res = await fetch("/api/apk-url");
+        const res = await fetch("/api/share-url");
         if (res.ok) {
           const data = await res.json();
           if (data?.url) targetUrl = data.url;
@@ -101,7 +102,7 @@ export function ShareQrModal({ open, onClose }) {
       }
 
       if (!active) return;
-      setApkUrl(targetUrl);
+      setPageUrl(targetUrl);
 
       try {
         const url = await buildBrandedQrDataUrl(targetUrl);
@@ -130,7 +131,7 @@ export function ShareQrModal({ open, onClose }) {
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(apkUrl);
+      await navigator.clipboard.writeText(pageUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -168,10 +169,10 @@ export function ShareQrModal({ open, onClose }) {
             id="share-qr-title"
             className="mt-3 text-xl font-bold tracking-tight text-zinc-950 dark:text-white"
           >
-            Scan to download Jems.apk
+            Scan to open Jems
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-            Scan this QR code with an Android phone or download the QR image to share.
+            Scan this QR code to visit the Jems website or download the QR image to share.
           </p>
 
           {/* Branded QR code with Jems.jpg in the center */}
@@ -179,7 +180,7 @@ export function ShareQrModal({ open, onClose }) {
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
-                alt="QR code with Jems icon to download Jems.apk"
+                alt="QR code with Jems icon linking to the Jems main page"
                 className="h-full w-full rounded-lg object-contain"
               />
             ) : (
@@ -193,7 +194,7 @@ export function ShareQrModal({ open, onClose }) {
             {qrDataUrl && (
               <a
                 href={qrDataUrl}
-                download="jems-download-qr.png"
+                download="jems-qr.png"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
               >
                 <Download className="h-4 w-4" />
@@ -208,12 +209,12 @@ export function ShareQrModal({ open, onClose }) {
               {copied ? (
                 <>
                   <Check className="h-4 w-4 text-emerald-500" />
-                  <span>Copied APK Link</span>
+                  <span>Copied Link</span>
                 </>
               ) : (
                 <>
                   <Copy className="h-4 w-4" />
-                  <span>Copy APK Link</span>
+                  <span>Copy Link</span>
                 </>
               )}
             </button>
