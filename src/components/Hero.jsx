@@ -28,7 +28,7 @@ export function Hero() {
                 <span className="font-bold text-zinc-950 dark:text-white">
                   Jems
                 </span>{" "}
-                is a free Android budget tracker for every peso you earn and spend
+                is a free Android Offline budget tracker for every peso you earn and spend
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
                 Track income and expenses offline, set smart category limits, and grow your savings goals. Completely free with zero ads.
