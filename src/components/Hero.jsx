@@ -31,7 +31,7 @@ export function Hero() {
                 is a free Android budget tracker for every peso you earn and spend
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-                Track daily income and expenses, set smart category limits, and grow your savings goals—completely free with zero ads.
+                Track income and expenses offline, set smart category limits, and grow your savings goals. Completely free with zero ads.
               </p>
             </Reveal>
 
