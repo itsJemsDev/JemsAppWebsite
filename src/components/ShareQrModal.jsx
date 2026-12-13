@@ -179,7 +179,7 @@ export function ShareQrModal({ open, onClose }) {
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
-                alt={`QR code with Jems icon linking to ${apkUrl}`}
+                alt="QR code with Jems icon to download Jems.apk"
                 className="h-full w-full rounded-lg object-contain"
               />
             ) : (
@@ -189,11 +189,7 @@ export function ShareQrModal({ open, onClose }) {
             )}
           </div>
 
-          <p className="mt-3 max-w-full truncate rounded-full bg-zinc-100 px-3 py-1 text-[11px] font-medium text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400">
-            {apkUrl}
-          </p>
-
-          <div className="mt-5 flex w-full flex-col gap-2.5">
+          <div className="mt-6 flex w-full flex-col gap-2.5">
             {qrDataUrl && (
               <a
                 href={qrDataUrl}
