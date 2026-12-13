@@ -4,7 +4,7 @@ import { ThemeProvider } from "../context/ThemeContext";
 export const metadata = {
   title: "Jems — Free Android Budget Tracker (₱)",
   description:
-    "Jems is a free, private Android budget tracker that helps you track every peso you earn and spend, set smart budgets, and reach your savings goals.",
+    "Jems is a free, offline Android budget tracker. Track every peso you earn and spend, set smart budgets, and reach your savings goals without an internet connection.",
   keywords: [
     "Jems",
     "Android budget tracker",
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     title: "Jems — Track every peso you earn and spend",
     description:
-      "A free, clean Android budget tracker for income, expenses, category limits, and savings goals.",
+      "A free, private Android budget tracker that works offline. Log income and expenses, set category limits, and track savings goals without internet.",
     type: "website",
     siteName: "Jems",
   },
@@ -23,7 +23,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Jems — Track every peso you earn and spend",
     description:
-      "A free, clean Android budget tracker for income, expenses, category limits, and savings goals.",
+      "A free, private Android budget tracker that works offline. Log income and expenses, set category limits, and track savings goals without internet.",
   },
 };
 
