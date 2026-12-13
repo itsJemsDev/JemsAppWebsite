@@ -9,8 +9,8 @@ const FOOTER_COLUMNS = [
       { label: "How it works", href: "#how-it-works" },
       { label: "Showcase", href: "#showcase" },
       {
-        label: "Download Jems v2.1.0",
-        href: "https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.0",
+        label: "Download Jems v2.1.1",
+        href: "https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.1",
         external: true,
       },
     ],
