@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Subtle fade-up reveal wrapper triggered once when an element enters the viewport.
+ * Smooth GPU-composited scroll reveal wrapper triggered when an element
+ * enters the viewport (with zero pre-delay flash).
  */
 export function Reveal({ children, className = "", delay = 0 }) {
   const ref = useRef(null);
@@ -19,13 +20,20 @@ export function Reveal({ children, className = "", delay = 0 }) {
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(node);
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            // Double-RAF guarantees initial hidden state is painted before transition starts
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                setVisible(true);
+              });
+            });
+            observer.unobserve(node);
+          }
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -24px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
     );
 
     observer.observe(node);
@@ -35,8 +43,8 @@ export function Reveal({ children, className = "", delay = 0 }) {
   return (
     <div
       ref={ref}
-      style={visible && delay ? { animationDelay: `${delay}ms` } : undefined}
-      className={`${visible ? "reveal-visible" : "reveal-hidden"} ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      className={`reveal-base ${visible ? "reveal-visible" : "reveal-hidden"} ${className}`}
     >
       {children}
     </div>

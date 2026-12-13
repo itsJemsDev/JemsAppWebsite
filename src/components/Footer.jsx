@@ -1,4 +1,5 @@
 import { JemsLogo } from "./Brand";
+import { Reveal } from "./Reveal";
 
 const FOOTER_COLUMNS = [
   {
@@ -27,14 +28,6 @@ const FOOTER_COLUMNS = [
       { label: "Security", href: "#features" },
     ],
   },
-  {
-    title: "Social",
-    links: [
-      { label: "X / Twitter", href: "https://x.com", external: true },
-      { label: "GitHub", href: "https://github.com", external: true },
-      { label: "Instagram", href: "https://instagram.com", external: true },
-    ],
-  },
 ];
 
 /**
@@ -45,7 +38,8 @@ export function Footer() {
 
   return (
     <footer className="border-t border-zinc-200/80 bg-white py-16 dark:border-zinc-800/80 dark:bg-[#09090b]">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <Reveal>
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-4">
             <JemsLogo />
@@ -54,7 +48,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-950 dark:text-white">
@@ -84,7 +78,8 @@ export function Footer() {
           <p>© {year} Jems App. All rights reserved.</p>
           <p>Made with calm precision for everyday money.</p>
         </div>
-      </div>
+        </div>
+      </Reveal>
     </footer>
   );
 }
