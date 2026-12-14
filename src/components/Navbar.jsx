@@ -96,7 +96,7 @@ export function Navbar() {
             </button>
 
             <a
-              href="https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.1"
+              href="https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.2"
               target="_blank"
               rel="noreferrer noopener"
               className="hidden md:inline-flex items-center justify-center rounded-full bg-zinc-950 px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-zinc-800 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
@@ -156,14 +156,14 @@ export function Navbar() {
 
               <div className="mt-2 flex flex-col gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
                 <a
-                  href="https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.1"
+                  href="https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.2"
                   target="_blank"
                   rel="noreferrer noopener"
                   onClick={() => setMobileOpen(false)}
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white dark:bg-white dark:text-zinc-950"
                 >
                   <Download className="h-4 w-4" />
-                  <span>Download Jems v2.1.1</span>
+                  <span>Download Jems v2.1.2</span>
                 </a>
                 <button
                   type="button"

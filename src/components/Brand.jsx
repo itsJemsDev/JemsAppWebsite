@@ -28,9 +28,8 @@ export function JemsLogo({ className = "", showWordmark = true, invert = false }
       <JemsAppIcon sizeClass="h-7 w-7 rounded-lg" />
       {showWordmark && (
         <span
-          className={`text-lg font-bold tracking-tight ${
-            invert ? "text-white" : "text-zinc-950 dark:text-white"
-          }`}
+          className={`text-lg font-bold tracking-tight ${invert ? "text-white" : "text-zinc-950 dark:text-white"
+            }`}
         >
           Jems
         </span>
@@ -54,13 +53,13 @@ export function AndroidDownloadButtons({ className = "", darkSurface = false }) 
   return (
     <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       <a
-        href="https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.1"
+        href="https://github.com/itsJemsDev/JemsAppWebsite/releases/tag/v2.1.2"
         target="_blank"
         rel="noreferrer noopener"
         className={`inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 ${primaryClasses}`}
       >
         <Download className="h-4 w-4" />
-        <span>Download Jems v2.1.1</span>
+        <span>Download Jems v2.1.2</span>
       </a>
       <a
         href="#features"
